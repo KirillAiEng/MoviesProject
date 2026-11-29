@@ -19,7 +19,8 @@ def main() -> None:
         rows = [json.loads(line) for line in file if line.strip()]
 
     for row in rows:
-        counts[row["source"]] = counts.get(row["source"], 0) + 1
+        outcome = row["outcome"]
+        counts[outcome] = counts.get(outcome, 0) + 1
         prompt_tokens += row.get("usage", {}).get("prompt_tokens", 0)
         completion_tokens += row.get("usage", {}).get("completion_tokens", 0)
         cost += row.get("cost", 0)
