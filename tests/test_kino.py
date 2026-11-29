@@ -27,7 +27,7 @@ def test_foreign_id(tmp_path, monkeypatch):
 def test_duplicate_id(tmp_path, monkeypatch):
     monkeypatch.setattr("kino.LOG_PATH", tmp_path / "calls.jsonl")
     result = run_pick("посоветуй фильм", StubClient(
-        '{"status":"ok","reason":"Тест","picks":[{"film_id":"interstellar","why":"Первый"},{"film_id":"interstellar","why":"Повтор"}]}'
+        '{"status":"ok","reason":"Тест","picks":[{"film_id":"kz-01","why":"Первый"},{"film_id":"kz-01","why":"Повтор"}]}'
     ))
     assert result["source"] == "invalid"
     assert result["picks"] == []

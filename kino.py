@@ -46,7 +46,7 @@ def run_pick(
     query: str,
     client=None,
     films: list[dict] | None = None,
-    model: str = "qwen3.5:4b",
+    model: str = "qwen3.5:4b-32k",
 ) -> dict:
     films = films if films is not None else load_films()
     catalog_ids = [str(film["id"]) for film in films]
@@ -81,7 +81,11 @@ def run_pick(
             messages=messages,
             temperature=0,
             response_format={"type": "json_object"},
-            extra_body={"reasoning_effort": "none"},
+            extra_body={
+                "reasoning_effort": "none",
+                "num_ctx": 32768,
+                "options": {"num_ctx": 32768},
+            },
         )
         choice = result.choices[0]
         if getattr(choice, "finish_reason", None) == "length":
@@ -180,6 +184,8 @@ def pick(query: str, client=None) -> dict:
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     query = " ".join(sys.argv[1:])
     if not query:
         print('Использование: uv run kino.py "запрос"')
